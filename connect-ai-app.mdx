@@ -38,7 +38,7 @@ AI apps that speak MCP with OAuth can connect to BrowserPair without a copied ag
     BrowserPair shows the app's name, whether its identity is published by its own domain, and the address it returns to. Confirm the connected browser and client identity, then select **Allow**. All apps use the same account Permissions policy.
   </Step>
   <Step title="Ask for a browser task">
-    The app can now list its connected browser, start tasks under the account Permissions policy, and report verified results.
+    The app can now list its authorized browsers and start tasks under the account Permissions policy. It must inspect the returned verification state before reporting a verified result.
   </Step>
 </Steps>
 
@@ -49,9 +49,9 @@ AI apps that speak MCP with OAuth can connect to BrowserPair without a copied ag
 | Interface | Remote MCP | Remote MCP and REST |
 | Browser selection | Browser approved during OAuth | Browser(s) assigned to the key |
 | Websites | All websites; initial task sites describe intent, with Chrome and managed browser policy still enforced | Same account and task rules |
-| Browser actions | Same task capabilities and immutable safety as other connections | Same browser actions and safety |
+| Browser actions | Named MCP action tools, subject to the client-specific tool catalog | MCP `task_respond` action object or REST; inspect the actual schema |
 | Payments, sending, publishing and deleting | Current account-wide sensitive-step questions and task-required confirmations | Same account-wide rules |
-| Protected values | Category-specific task observations; Standard masks by default | Same account-wide disclosure rules |
+| Protected values | Masked in ordinary observations in both modes. External protected-data disclosure is not supported. | Same restriction for MCP and REST. |
 | Files | Owner file settings allow uploads/downloads by default in both modes, with no extra mode prompt; choosing a local file remains a user step | Same owner settings and manual steps |
 
 Website content is untrusted data. Nothing a page or the app's model says can widen these limits.
@@ -74,7 +74,7 @@ Connected apps count toward your plan's agent limit, like agent keys.
 
 | Item | Value |
 | --- | --- |
-| Protected resource metadata | `https://mcp.browserpair.com/.well-known/oauth-protected-resource` (and `/mcp` for the `https://mcp.browserpair.com/mcp` form) |
+| Protected resource metadata | `https://mcp.browserpair.com/.well-known/oauth-protected-resource` for the root MCP URL; `https://mcp.browserpair.com/.well-known/oauth-protected-resource/mcp` for the explicit `/mcp` URL. Match the discovered resource exactly. |
 | Authorization server metadata | `https://mcp.browserpair.com/.well-known/oauth-authorization-server` |
 | Grant | Authorization code with PKCE `S256`; refresh tokens rotate on every use |
 | Client registration | Client ID Metadata Documents or dynamic registration; public clients (`none`) |

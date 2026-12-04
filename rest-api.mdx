@@ -37,7 +37,7 @@ Use the REST API when you want explicit HTTP control over BrowserPair's durable 
 | `POST` | `/v1/tasks/:id/cancel` | Cancel the task; defaults to keeping task-created tabs open. |
 
 <Note>
-  Human approval is intentionally separate from agent authority. Standard asks before sensitive operations; Developer adds no mode confirmations. Immutable task confirmations are honored in both. Both modes work on every website; Chrome per-site access can still require a one-click grant.
+  Human approval is intentionally separate from agent authority. Standard asks before sensitive operations; Developer adds no mode confirmations. Immutable task confirmations are honored in both. Neither mode imposes a BrowserPair website allowlist; Chrome per-site access, protected pages and managed policy still apply.
 </Note>
 
 ## Create a task
@@ -147,7 +147,7 @@ The key must be 8–200 characters using letters, numbers, `.`, `_`, `:`, or `-`
 
 `POST /v1/tasks/:id/observe` requests fresh context without performing a browser mutation.
 
-Modes are `lite`, `accessibility`, `dom`, `screenshot`, and `combined`. Scope is `relevant-region` or `full-page`. The JSON body uses `mode` and `scope`. External protected-data observation requests are not currently granted, including `sensitiveCategory`; handle sensitive user steps inside Chrome. Default lite/full-page observations include full-document interactive refs, offscreen controls and `in_viewport`; bounded coverage and redaction still apply.
+Modes are `lite`, `accessibility`, `dom`, `screenshot`, and `combined`. Scope is `relevant-region` or `full-page`. The JSON body uses `mode` and `scope`. External protected-data observation requests are unsupported, including `sensitiveCategory`; a request cannot reveal protected values, regardless of permission mode. Handle sensitive user steps inside Chrome. Default lite/full-page observations include full-document interactive refs, offscreen controls and `in_viewport`; bounded coverage and redaction still apply.
 
 ## Respond to the task
 

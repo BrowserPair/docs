@@ -31,11 +31,11 @@ Review account-wide Permissions and current task context with the private data o
 
 **Managed task:** configure an Agent Model in BrowserPair and run the task there. [Agent Model](/agent-model) explains managed model configuration and task boundaries.
 
-Both paths use BrowserPair's task authority controls. Both modes work on every website; Chrome site permissions still apply. Page content and model output cannot grant authority.
+Both paths use BrowserPair's task authority controls. Neither mode imposes a BrowserPair website allowlist; Chrome site permissions and protected-page restrictions still apply. Page content and model output cannot grant authority.
 
 ## Permissions and pauses
 
-Choose the intended browser and task carefully, then set the account-wide Standard or Developer mode. Review protected-data requests and required approvals rather than assuming that being signed in authorizes every action.
+Choose the intended browser and task carefully, then set the account-wide Standard or Developer mode. Review required approvals rather than assuming that being signed in authorizes every action. Protected observation categories are not disclosed through the external MCP or REST observation APIs.
 
 A task may pause when it needs permission, user input, or verification. When an action's effect is uncertain, inspect the task and current page state before retrying. A reconnect or repeated prompt should not be treated as proof that the previous action failed.
 

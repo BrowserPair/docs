@@ -12,14 +12,14 @@ keywords:
 Every BrowserPair AI connection follows the same account-wide Permissions policy. BrowserPair also enforces the current browser, task requirements, Chrome site access and safe effect recovery. A website, model or Skill never expands authority.
 
 <CardGroup cols={3}>
-  <Card title="One account policy" icon="shield">Standard and Developer allow every website and tool; the mode determines sensitive-operation confirmations.</Card>
+  <Card title="One account policy" icon="shield">Standard and Developer share the same browser capabilities; the mode determines sensitive-operation confirmations.</Card>
   <Card title="Task contract" icon="file-shield">Browser identity, task intent and immutable confirmations remain bounded.</Card>
   <Card title="Browser protections" icon="browser">Chrome site access, managed policy, user steps and effect checks always apply.</Card>
 </CardGroup>
 
 ## Account-wide Permissions
 
-Choose **Standard** or **Developer** in the dashboard or paired side panel. These are exactly two fixed modes: both allow every website and every tool. There are no per-site allow lists, per-category switches or permission presets.
+Choose **Standard** or **Developer** in the dashboard or paired side panel. These are exactly two fixed modes. Neither imposes a BrowserPair website allowlist or a mode-specific capability list. Chrome restrictions, browser scope, task intent and the actual connection's tool catalog still apply. There are no per-site allow lists, per-category switches or permission presets.
 
 | Operation | Standard | Developer |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Developer requires an explicit acknowledgement. Mode changes apply account-wide 
 
 ## Website access
 
-Initial task domains describe where work starts. Both modes work on every website; there is no BrowserPair website allowlist. Page text and model output cannot grant authority themselves.
+Initial task domains describe where work starts; neither mode imposes a BrowserPair website allowlist. Page text and model output cannot grant authority themselves.
 
 Chrome's own per-site host permission still applies. Use BrowserPair's one-click site-access banner when Chrome permission is missing. Chrome protected pages and organization-managed restrictions remain enforced.
 
@@ -47,7 +47,7 @@ Both modes require current page evidence and any necessary manual credential or 
 
 Approvals appear as a BrowserPair card on the task's own tab, or in the BrowserPair side panel when the task has no page yet (click the BrowserPair icon in Chrome's toolbar). The card names the action and its target, for example `Click "Delete repository"`, plus the site and risk; the target text comes from the page and is shown quoted. On high-risk cards Enter rejects, so approving takes a deliberate click (or Tab, then Enter). Using the card never closes the page's own menus or popovers, so an approved click inside an open menu still lands.
 
-Approval emails and system notifications never quote page text; they use BrowserPair's own wording with the site and risk only.
+When approval emails or system notifications are enabled, they use BrowserPair's own wording with the site and risk, rather than quoting page text.
 
 ## Developer mode
 
@@ -67,7 +67,7 @@ Removing a browser revokes its device credential at once and stops its active ta
 
 ## Sensitive-data disclosure
 
-Protected values are masked in ordinary observations. A protected-data request is possible only through an explicitly supported and authorized connection; unsupported external requests are refused. ChatGPT does not offer protected-data observation requests. See [Sensitive access](/sensitive-access).
+Protected values are masked in ordinary observations. External MCP and REST protected-data observation requests are not supported, including in Developer mode. ChatGPT does not expose a protected-data observation request. Required sensitive user input stays a manual step in Chrome. See [Sensitive access](/sensitive-access).
 
 ## Sensitive effects
 
@@ -89,7 +89,7 @@ They may influence **what the task understands**, but never **what the task is a
 
 <CardGroup cols={2}>
   <Card title="Sensitive access" icon="key" href="/sensitive-access">
-    Narrow protected-data disclosure separately from browser authority.
+    Understand redaction and manual sensitive steps separately from browser authority.
   </Card>
 
   <Card title="Task semantics" icon="arrows-rotate" href="/task-semantics">

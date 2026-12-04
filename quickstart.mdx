@@ -118,7 +118,7 @@ OAuth-connected AI apps do not need a manually copied agent key. The Bearer toke
 The current MCP surface includes browser discovery, task creation/state, read-only observation and search tools, browser actions, optional Skills, verified completion, and cancellation. See the actual available tools in your client.
 
 <Card title="Remote MCP reference" icon="plug" href="/remote-mcp">
-  See every tool and the recommended external-agent loop.
+  See the connection-specific tool surface and recommended external-agent loop.
 </Card>
 
 ## First REST task
@@ -150,11 +150,11 @@ BrowserPair pauses rather than guessing when authority or certainty is missing.
 
 <AccordionGroup>
   <Accordion title="A new website is required" icon="globe">
-    Both modes work on every website. Chrome host permission may require a one-click grant; managed-browser restrictions still apply.
+    Neither mode imposes a BrowserPair website allowlist. Chrome host permission may require a one-click grant; Chrome protected pages and managed-browser restrictions still apply.
   </Accordion>
 
   <Accordion title="Sensitive data is redacted" icon="key">
-    Protected values remain masked in ordinary observations in both modes. A protected-data request works only when supported by the connection and explicitly authorized; unsupported requests are refused. Developer mode does not automatically reveal secrets.
+    Protected values remain masked in ordinary observations in both modes. External MCP and REST requests cannot disclose protected observation categories. Complete sensitive steps that require your input directly in Chrome.
   </Accordion>
 
   <Accordion title="The next action needs confirmation" icon="shield">

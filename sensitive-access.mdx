@@ -21,12 +21,12 @@ BrowserPair observes pages through the extension in your connected Chrome profil
   <Card title="Other protected data" icon="shield">Additional fields identified as sensitive.</Card>
 </CardGroup>
 
-## Requesting protected data
+## External AI apps and API access
 
-Sensitive fields are masked by default. A protected-data request is possible only if the current connection explicitly supports it and the owner authorizes that disclosure. Not every AI app offers this option; ChatGPT connections do not provide a protected-data observation request. Complete any unsupported sensitive step yourself in Chrome. Switching to Developer does not force a client to receive protected values. Browser identity, task intent, Chrome policy and required task confirmations remain in force.
+Sensitive fields are masked in ordinary observations. The current external MCP and REST observation APIs do not disclose protected categories to an external model. A request using `sensitive_category` (MCP) or `sensitiveCategory` (REST) must not be interpreted as permission to read protected values: disclosure is unsupported. ChatGPT's published connection does not advertise this request at all. An operation approval, a Developer-mode change, or a request for a richer observation does not make protected values available through these external APIs. Complete any required sensitive step in Chrome; browser identity, task intent, Chrome policy and required task confirmations remain in force.
 
 ## Manual steps remain yours
 
-When a website requires sign-in, verification, a payment review or a local file choice, BrowserPair can pause for you to complete that step. Neither mode bypasses required manual input or permits blind replay of an uncertain effect.
+When a website requires sign-in, verification, a payment review or a local file choice, complete the required user step in Chrome. The connected app should use the supported handoff or user-step mechanism for its actual connection. Neither mode bypasses required manual input or permits blind replay of an uncertain effect.
 
 See [Permissions](/permissions), [Developer mode](/developer-mode) and [Browser sessions and data flow](/browser-session-data-flow).

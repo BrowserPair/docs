@@ -17,7 +17,7 @@ Developer mode controls **when BrowserPair asks you** before sensitive steps. It
 
 ## Standard compared with Developer
 
-Both modes allow every website and every tool. Standard asks only before payments/purchases, sign-in and account/security changes, deleting, sending/publishing, and passwords/secrets. Developer adds no confirmations. File uploads/downloads are enabled by default in both modes and may be disabled separately by the account owner. Neither mode has custom sensitive-category switches or website allow lists.
+Neither mode restricts the website list or browser capability set by itself. Chrome restrictions, browser scope, task intent and the connection's advertised tools still apply. Standard asks only before payments/purchases, sign-in and account/security changes, deleting, sending/publishing, and passwords/secrets. Developer adds no mode-based confirmations. File uploads/downloads are enabled by default in both modes and may be disabled separately by the account owner. Neither mode has custom sensitive-category switches or website allow lists.
 
 Agent-requested confirmations in the immutable task contract are still honored. Chrome per-site permission (including the one-click grant), managed-browser restrictions, ownership checks and uncertain-effect recovery remain enforced.
 
@@ -27,10 +27,10 @@ Open **Permissions** in the BrowserPair app or paired side panel. Choose **Devel
 
 ## Sensitive data and manual steps
 
-Sensitive values remain masked in ordinary observations. A supported connection may request protected access only with the required authorization; unsupported requests are refused, including from ChatGPT. Developer mode does not make a client disclose protected values or override browser and task boundaries.
+Sensitive values remain masked in ordinary observations. External MCP and REST observations do not disclose protected categories, even in Developer mode. Complete required sensitive steps yourself in Chrome. Developer mode does not override browser and task boundaries.
 
 A task may pause for you to sign in, verify an account, review a payment or select a local file yourself. Developer mode never bypasses these user steps or permits blind replay of an action with an uncertain effect.
 
 ## For agent developers
 
-Read the active mode and immutable task confirmation requirements from task guidance. A protected-data request works only when supported and authorized by the current connection. See [Permissions](/permissions) and [Sensitive access](/sensitive-access).
+Read the active mode and immutable task confirmation requirements from task guidance. External agents cannot obtain protected observation values by requesting disclosure or changing the permission mode. See [Permissions](/permissions) and [Sensitive access](/sensitive-access).

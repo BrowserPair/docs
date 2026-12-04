@@ -55,7 +55,7 @@ BrowserPair is the control layer between an AI agent and the browser profile you
     Start work from the BrowserPair app, Remote MCP, or REST. The same permission and recovery model applies to every path.
   </Step>
   <Step title="Approve only when needed">
-    BrowserPair pauses when a bounded request needs your authority—for example a protected value or a sensitive operation in Standard mode.
+    BrowserPair pauses for required user input or confirmations, such as a sensitive operation in Standard mode. External MCP and REST observations cannot disclose protected categories.
   </Step>
   <Step title="Verify the result">
     Browser execution stays inside the extension. Task state, ownership, and effect verification make reconnects safer than blind replay.
