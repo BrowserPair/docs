@@ -191,3 +191,9 @@ BrowserPair pauses rather than guessing when authority or certainty is missing.
     Learn how tasks survive reconnects without blind replay.
   </Card>
 </CardGroup>
+
+## Task execution and usage
+
+BrowserPair normally works in its task tabs in the background so you can continue using Chrome. A task may need you to grant site access, approve an operation or enter information yourself. Keep the paired browser online; do not assume every page works unattended.
+
+A task credit is consumed when the browser accepts a new task. Use the same idempotency key and identical request after a lost creation response. Individual browser actions are not separately charged by BrowserPair. Check [pricing](https://browserpair.com/pricing/) and account usage before starting a new task.

@@ -96,3 +96,7 @@ They may influence **what the task understands**, but never **what the task is a
     See how these permissions remain durable across reconnects and retries.
   </Card>
 </CardGroup>
+
+## Connection-specific tools
+
+Both account modes support the same browser capabilities, subject to Chrome and managed policy, browser ownership, task intent and immutable confirmations. The tools advertised to an agent depend on the connection type; inspect `tools/list` rather than assuming that every MCP client receives the same tools. ChatGPT connections keep passwords, one-time codes and card numbers away from the model; hand these steps to the user in Chrome.

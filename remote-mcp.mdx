@@ -59,9 +59,9 @@ Every tool declares `readOnlyHint`, `destructiveHint` and `openWorldHint`, and r
 | Page actions | `task_navigate`, `task_click`, `task_fill`, `task_select`, `task_press`, `task_hover`, `task_scroll`, `task_drag`, `task_upload`, `task_set_viewport` and other individually named tools act on current task evidence. |
 | Tabs | `task_open_tab`, `task_back`, `task_switch_tab`, `task_adopt_tab` and `task_close_tab` (only a task-owned tab can be closed). |
 | Uncertain effects | OAuth apps use `task_resolve_effect`; agent keys use `task_respond` with `action.kind: resolve_effect`, after a fresh observation. |
-| Finish | `task_done`, `task_blocked` and `task_handoff` finish or return control without claiming an unsupported result. |
+| Finish | OAuth clients use `task_done`, `task_blocked` and `task_handoff`; agent keys use the corresponding action in `task_respond`. Never claim an unsupported result. |
 | Agent keys | Use `task_respond` with `{task_id, interaction_generation, action}` for page actions and manual `user_step` requests. OAuth apps receive named action tools instead. |
-| `task_cancel` | Cancel the task. |
+| `task_cancel` | Cancel the task without undoing completed website changes. Task-created tabs stay open by default. |
 | Optional Skills | `skill_search`, `skill_read`, `skill_create`, `skill_update` and `skill_delete` support agent-directed workflow reuse without expanding browser access. |
 
 OAuth-connected apps receive named action tools; ChatGPT connections do not receive the WebMCP pass-through tools or batch tool. Other supported clients may receive `task_batch` for bounded same-page sequences. Agent-key clients use lifecycle tools plus `task_respond` for page actions; their available WebMCP tools depend on the connection. `task_user_step` is for managed Agent Model tasks only. Always inspect `tools/list` for your actual connection.
@@ -149,6 +149,12 @@ When an action's effect is unknown, request a fresh observation and reconcile wi
 <Warning>
   Never invent element refs, task permissions or a verified result. An apparent success in the model's text is not proof of a website side effect.
 </Warning>
+
+## Task credits and stopping
+
+A task credit is consumed when the browser accepts a new task. Use the same idempotency key and identical request after a lost creation response. Individual browser actions are not separately charged by BrowserPair. Check [pricing](https://browserpair.com/pricing/) and account usage before starting a new task.
+
+If a task cannot safely continue, stop it rather than replaying an uncertain action. Cancellation does not undo website changes or prove whether an uncertain action executed. Task-created tabs stay open by default; keeping tabs is useful for manual review. A user-owned tab is never closed by task cleanup. Pass `tabs: keep`, `result`, or `close` to `task_cancel` as appropriate; never assume cancellation rolls back an external operation.
 
 ## Idempotency
 
