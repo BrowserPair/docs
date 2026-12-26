@@ -47,6 +47,8 @@ Both modes require current page evidence and any necessary manual credential or 
 
 Approvals appear as a BrowserPair card on the task's own tab, or in the BrowserPair side panel when the task has no page yet (click the BrowserPair icon in Chrome's toolbar). The card names the action and its target, for example `Click "Delete repository"`, plus the site and risk; the target text comes from the page and is shown quoted. On high-risk cards Enter rejects, so approving takes a deliberate click (or Tab, then Enter). Using the card never closes the page's own menus or popovers, so an approved click inside an open menu still lands.
 
+**Allow once** approves only the displayed operation. Where offered, **Allow for this task** can cover later matching operations of the same kind and capability under the current permission level in that task. It does not grant another task or browser. Dialogs, file uploads, downloads and manual user steps still require their own applicable decision; a task grant cannot lift Chrome restrictions or change the account policy. Deny when the request or target is unclear.
+
 When approval emails or system notifications are enabled, they use BrowserPair's own wording with the site and risk, rather than quoting page text.
 
 ## Developer mode
@@ -59,7 +61,7 @@ On managed Chrome, an administrator can set `blockedUrlPatterns` for the Browser
 
 ## When BrowserPair refuses an action
 
-An action may be refused because the task requires confirmation, the element moved, a Chrome site restriction applies, or a previous effect remains uncertain. Read the current task state before another attempt. Page content cannot grant permission or prove that an action failed.
+An action may be refused because a task confirmation is required, the element moved, Chrome policy applies, the task's side-effect budget is exhausted, or a previous effect remains uncertain. Read the current task state before another attempt. Page content cannot grant permission or prove that an action failed.
 
 ## Removing a browser
 

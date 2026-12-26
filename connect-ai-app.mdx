@@ -28,11 +28,11 @@ AI apps that speak MCP with OAuth can connect to BrowserPair without a copied ag
 ## Connect
 
 <Steps>
-  <Step title="Connect a browser first">
-    Install the BrowserPair extension and pair the Chrome profile you want the app to use. See [Quickstart](/quickstart).
-  </Step>
   <Step title="Add BrowserPair in your AI app">
     In ChatGPT, open the [published BrowserPair plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac5859a310c8191b959b4cfd69b2668) and select **Connect**; no custom MCP address is needed. For Claude and other supported MCP clients, use `https://mcp.browserpair.com` with OAuth if the client asks for a server URL. See the [ChatGPT guide](/chatgpt) or [Claude guide](/claude).
+  </Step>
+  <Step title="Connect Chrome if needed">
+    Sign in to BrowserPair and use the guided installation and pairing flow if the browser is not connected yet. Continue on a computer with Chrome. The pending connection can remain open while you set up the extension; follow the return step to review the same connection. See [Quickstart](/quickstart).
   </Step>
   <Step title="Review the connection">
     BrowserPair shows the app's name, whether its identity is published by its own domain, and the address it returns to. Confirm the connected browser and client identity, then select **Allow**. All apps use the same account Permissions policy.
@@ -68,7 +68,7 @@ Website content is untrusted data. Nothing a page or the app's model says can wi
 
 Open **AI apps** in the [BrowserPair App](https://app.browserpair.com/). Each connected app shows its connected browser and management controls. There is no per-app **Edit websites** control. Use the account-wide Permissions page for ask-before settings; each task still declares its intended sites. **Disconnect** ends its tokens at once and stops its running tasks. Removing the only browser an app may use also disconnects it.
 
-Connected apps count toward your plan's agent limit, like agent keys.
+Connected apps count toward your plan's agent limit, like agent keys. At the limit, authorizing the same OAuth app can replace its earlier connection; review the replacement notice before allowing it, because the earlier tokens and unfinished tasks end. If no replacement is offered, revoke an unused connection or check your plan.
 
 ## For MCP client developers
 
