@@ -21,14 +21,11 @@ ChatGPT can use BrowserPair to carry out tasks in the Chrome profile you already
 ## Add BrowserPair
 
 <Steps>
-  <Step title="Connect your browser">
-    Pair the Chrome profile you want ChatGPT to use. See [Quickstart](/quickstart).
-  </Step>
   <Step title="Open the published ChatGPT plugin">
     Open [BrowserPair in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac5859a310c8191b959b4cfd69b2668) directly. This is the official plugin, not a manually configured MCP server.
   </Step>
   <Step title="Connect with OAuth">
-    Select **Connect** in ChatGPT and sign in with the BrowserPair account that owns your Chrome profile.
+    Select **Connect** in ChatGPT and sign in to BrowserPair. If Chrome is not paired yet, the authorization flow guides you through installing the extension and approving the intended browser, then returns to the same pending connection. Complete this part on a computer with Chrome. See [Quickstart](/quickstart).
   </Step>
   <Step title="Allow it in BrowserPair">
     ChatGPT sends you to BrowserPair. Check that the identity is published by **chatgpt.com**, choose the intended browser and confirm the requesting app, then select **Allow**. Ask-before settings are account-wide under Permissions. See [Connect an AI app](/connect-ai-app).
@@ -45,12 +42,12 @@ If your ChatGPT workspace supports custom MCP connections and you intentionally 
 - "Open example.com in my browser and tell me the page heading."
 - "Look up Ada Lovelace on Wikipedia in my browser and give me her birth year."
 
-When a step needs your approval, ChatGPT tells you to approve or deny it in the BrowserPair card in Chrome. Ask ChatGPT to stop a task at any time; work already done on websites is not undone.
+When a step needs your approval, review the BrowserPair card in Chrome. An AI response saying it is done is not itself proof of a website change; review the task's final state in **Activity**. If the task needs a password, one-time code or card number, let ChatGPT hand the browser back to you and enter the information on the website yourself. Ask ChatGPT to stop a task at any time; work already done on websites is not undone.
 
 ## Limits
 
-ChatGPT uses the browser you connected. There is no per-app website editor; tasks and account Permissions govern website changes alongside Chrome policy. Standard mode asks about sensitive steps by default. Developer mode adds no operation confirmations; required sign-in/file steps and immutable task confirmations remain protected. BrowserPair can request masked screenshot observations; displaying image content depends on the ChatGPT connection and tool response support. Each browser-accepted task counts toward your monthly BrowserPair task allowance.
+ChatGPT uses the browser you connected. There is no per-app website editor; tasks and account Permissions govern website changes alongside Chrome policy. Standard mode asks about sensitive steps by default. Developer mode adds no operation confirmations; required sign-in/file steps and immutable task confirmations remain protected. BrowserPair can request masked screenshot observations; displaying image content depends on the ChatGPT connection and tool response support. New tasks count toward your [monthly BrowserPair task allowance](https://browserpair.com/pricing/) when the browser accepts them. Reconnects do not create new charges. The available action and observation tools are specific to ChatGPT; it does not expose protected-data observation requests, native WebMCP pass-through or the batch tool.
 
 ## Disconnect
 
-Remove BrowserPair in ChatGPT, or select **Disconnect** under **AI apps → Connected apps** in the [BrowserPair App](https://app.browserpair.com/). Either way ChatGPT loses access immediately.
+Select **Disconnect** under **AI apps → Connected apps** in the [BrowserPair App](https://app.browserpair.com/) to revoke access and stop active tasks. You can also remove BrowserPair in ChatGPT; check the BrowserPair connected-app list to make sure the connection was revoked.

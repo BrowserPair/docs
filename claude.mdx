@@ -14,7 +14,7 @@ BrowserPair connects Claude to the Chrome profile you already use through a remo
 
 ## Before you connect
 
-- Sign in to [BrowserPair](https://app.browserpair.com/) and pair the Chrome extension using the [quickstart](/quickstart).
+- Use the Chrome profile you intend to pair. You can connect it in the [BrowserPair app](https://app.browserpair.com/) via [Quickstart](/quickstart), or follow the guided pairing steps during authorization when offered.
 - Keep the paired Chrome profile online.
 - Use a Claude account or workspace that permits custom remote MCP connectors.
 
@@ -26,13 +26,13 @@ BrowserPair connects Claude to the Chrome profile you already use through a remo
 
 <Steps>
   <Step title="Add a custom connector">
-    In Claude, open **Customize → Connectors** and add a custom web connector. Name it **BrowserPair** and use this remote MCP server URL:
+    Go to Claude’s connectors page (see the [current connector setup instructions](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)), choose **Add** and the custom connector option. For Team and Enterprise, the organization owner or permitted administrator adds the custom web connector under organization settings before members can connect. Use this remote MCP server URL:
 
     ```text
     https://mcp.browserpair.com
     ```
 
-    Continue to the connection or sign-in step.
+    Confirm the name is **BrowserPair**, choose OAuth as the sign-in method and use Claude’s OAuth client (CIMD) or automatic registration (DCR). BrowserPair supports both; no manually registered client secret is needed for either. Add the connector and choose **Connect** when prompted.
   </Step>
   <Step title="Authorize with BrowserPair">
     When Claude opens the BrowserPair authorization screen, sign in and review the requesting app. Confirm Claude's identity and its connected browser. Sensitive-step questions are controlled by the account-wide Permissions page.
@@ -43,7 +43,7 @@ BrowserPair connects Claude to the Chrome profile you already use through a remo
     In Claude's conversation controls, enable BrowserPair under **Connectors** when needed.
   </Step>
   <Step title="Run a read-only first task">
-    Use the **Try it** prompt in BrowserPair's setup guide, or start by asking Claude to list your connected browsers. Then request a small read-only task on an allowed website.
+    Use the **Try it** prompt in BrowserPair's setup guide, or start by asking Claude to list your connected browsers. Then request a small read-only task on the intended website.
   </Step>
 </Steps>
 
@@ -76,7 +76,7 @@ You do not export a cookie file or create a separate browser login for Claude. B
 | Custom connector option is missing | Check Claude's workspace policy and Anthropic's current connector instructions. An organization owner may need to add it. |
 | Claude does not use BrowserPair | Enable the connector for the conversation and explicitly ask to use BrowserPair. |
 | No browser is available | Open the paired Chrome profile and confirm it appears online in BrowserPair **Browsers**. |
-| A website is outside scope | Review the intended task website, account-wide Permissions and Chrome's site-access settings. |
+| Site access is refused | Check the intended task website, Chrome's site-access grant, protected-page or managed-browser policy, and the task's actual error. |
 | A task pauses for approval | Read the task's approval request in BrowserPair before continuing. |
 | An action has an uncertain result | Inspect its durable task state. Do not ask Claude to repeat the action blindly. |
 

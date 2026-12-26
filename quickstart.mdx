@@ -9,7 +9,7 @@ keywords:
   - "MCP browser automation"
 ---
 
-Get BrowserPair ready with a guided setup, then choose one of two ways to work: connect the [published BrowserPair plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac5859a310c8191b959b4cfd69b2668), connect another AI app such as Claude, or configure your own Agent Model to start managed tasks inside BrowserPair. Both use your connected Chrome profile and the same task authority checks.
+Choose the workflow that fits you: open the [published BrowserPair plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac5859a310c8191b959b4cfd69b2668), connect another compatible AI app such as Claude, configure your own Agent Model for managed tasks inside BrowserPair, or integrate directly over Remote MCP or REST with an agent key. All use your paired Chrome profile and the same task authority checks.
 
 <CardGroup cols={3}>
   <Card title="1. Connect" icon="browser">
@@ -25,7 +25,7 @@ Get BrowserPair ready with a guided setup, then choose one of two ways to work: 
   </Card>
 </CardGroup>
 
-Check the [Chrome Web Store](https://chromewebstore.google.com/detail/agdomhjeahcbelohnmjmbldeldclnoof) for the currently published extension version.
+Check the [Chrome Web Store](https://chromewebstore.google.com/detail/agdomhjeahcbelohnmjmbldeldclnoof) for the currently published extension version. A new user may start directly in ChatGPT: the connection flow guides Chrome installation and pairing when needed, then returns to the pending authorization instead of requiring a second connection. Complete the Chrome setup on a computer.
 
 ## Connect your browser
 
@@ -34,7 +34,7 @@ Check the [Chrome Web Store](https://chromewebstore.google.com/detail/agdomhjeah
     Add the BrowserPair extension to the Chrome profile you want to use for agent work.
   </Step>
   <Step title="Start pairing">
-    Sign in to [BrowserPair](https://app.browserpair.com/), follow the on-screen setup guide, and open the Chrome extension when prompted. The guide walks through browser pairing and approval. Chrome's per-site host permission is separate: use the one-click site-access grant when prompted.
+    Sign in to [BrowserPair](https://app.browserpair.com/) with Google, GitHub or email and password, follow the on-screen setup guide, and open the Chrome extension when prompted. The guide walks through browser pairing and approval. Chrome's per-site host permission is separate: use the one-click site-access grant when prompted.
   </Step>
   <Step title="Approve the browser">
     Complete the pairing approval in the BrowserPair app.
@@ -123,14 +123,16 @@ The current MCP surface includes browser discovery, task creation/state, read-on
 
 ## First REST task
 
+Create an agent key in **AI apps**, store it securely as `BROWSERPAIR_AGENT_KEY`, and replace `brw_…` below with the ID from `GET /v1/browsers`. This example reads a harmless public page; sending it starts a real task on your chosen browser. Never paste the key into chat, source code, or a public report.
+
 ```bash
-curl https://api.browserpair.com/v1/tasks \
-  -H 'Authorization: Bearer bp_live_…' \
+curl -sS https://api.browserpair.com/v1/tasks \
+  -H "Authorization: Bearer $BROWSERPAIR_AGENT_KEY" \
   -H 'Content-Type: application/json' \
   -H 'Idempotency-Key: invoice-check-001' \
   -d '{
     "browserId": "brw_…",
-    "goal": "Open the billing page and read the latest invoice status",
+    "goal": "Open https://example.com and report the visible page heading. Do not submit forms or change anything.",
     "contract": {
       "version": 1,
       "domains": ["example.com"],
@@ -196,4 +198,4 @@ BrowserPair pauses rather than guessing when authority or certainty is missing.
 
 BrowserPair normally works in its task tabs in the background so you can continue using Chrome. A task may need you to grant site access, approve an operation or enter information yourself. Keep the paired browser online; do not assume every page works unattended.
 
-A task credit is consumed when the browser accepts a new task. Use the same idempotency key and identical request after a lost creation response. Individual browser actions are not separately charged by BrowserPair. Check [pricing](https://browserpair.com/pricing/) and account usage before starting a new task.
+A new task uses one credit on browser acceptance; requests never accepted by the browser cost nothing. Reconnect to the same task or retry its exact creation request with the same idempotency key without a second charge. Qualifying tasks cancelled or blocked before any action are refunded; review the task's usage receipt rather than assuming every unsuccessful task is free. Browser time and individual actions are not separately charged. New Free accounts receive 50 monthly credits (eligible older accounts retain 100). Check [pricing](https://browserpair.com/pricing/) and your account usage for current limits.

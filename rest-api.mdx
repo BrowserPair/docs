@@ -42,20 +42,21 @@ Use the REST API when you want explicit HTTP control over BrowserPair's durable 
 
 ## Create a task
 
+Create a revocable key under **AI apps**, store it in `BROWSERPAIR_AGENT_KEY`, and obtain a `browserId` from `/v1/browsers`. OAuth access tokens for AI-app connections work on Remote MCP, not REST.
+
 ```bash
-curl https://api.browserpair.com/v1/tasks \
-  -H 'Authorization: Bearer bp_live_…' \
+curl -sS https://api.browserpair.com/v1/tasks \
+  -H "Authorization: Bearer $BROWSERPAIR_AGENT_KEY" \
   -H 'Content-Type: application/json' \
   -H 'Idempotency-Key: invoice-check-001' \
   -d '{
     "browserId": "brw_…",
-    "goal": "Open the billing page and read the latest invoice status",
+    "goal": "Open https://example.com and report the visible page heading. Do not submit forms or change anything.",
     "contract": {
       "version": 1,
       "domains": ["example.com"],
       "capabilities": ["read", "navigate", "click"],
-      "confirmations": [],
-      "maxSideEffects": 2
+      "confirmations": []
     }
   }'
 ```
@@ -74,15 +75,15 @@ curl https://api.browserpair.com/v1/tasks \
   The task authority created at start.
 
   <Expandable title="Contract fields">
-    <ParamField body="version" type="integer" required>
-      Use `1`.
+    <ParamField body="version" type="integer">
+      Optional; the current normalized contract version is `1`.
     </ParamField>
 
     <ParamField body="domains" type="string[]" required>
-      One or more intended task websites. Account-wide Permissions control sensitive-step prompts; Chrome/managed site blocks remain enforced.
+      Name the initial task website hostnames (not full URLs). Account-wide Permissions control sensitive-step prompts; Chrome/managed site blocks remain enforced.
     </ParamField>
 
-    <ParamField body="capabilities" type="string[]" required>
+    <ParamField body="capabilities" type="string[]">
       Compatibility hints, not permission switches: the server gives every task all capabilities. The fixed account mode and immutable task confirmations still apply.
     </ParamField>
 
@@ -95,6 +96,8 @@ curl https://api.browserpair.com/v1/tasks \
     </ParamField>
   </Expandable>
 </ParamField>
+
+Optional top-level `skillId` and `skillVersion` select an available Skill as workflow context; the exact version is bound to the task. Skills cannot expand permissions. Changing the Skill selection changes the creation request and requires a new idempotency key.
 
 ## Capability classes
 
@@ -128,10 +131,10 @@ The key must be 8–200 characters using letters, numbers, `.`, `_`, `:`, or `-`
 
 <Tabs>
   <Tab title="Same key + same request">
-    BrowserPair returns the original task.
+    BrowserPair returns the original task with `replayed: true`; a new accepted creation normally returns HTTP 202.
   </Tab>
   <Tab title="Same key + different request">
-    BrowserPair fails closed with an idempotency conflict.
+    BrowserPair fails closed with HTTP 409 `idempotency_key_reused`.
   </Tab>
 </Tabs>
 
@@ -153,17 +156,32 @@ Modes are `lite`, `accessibility`, `dom`, `screenshot`, and `combined`. Scope is
 
 `POST /v1/tasks/:id/respond` accepts one action against the current interaction generation.
 
-Supported kinds include `navigate`, `open_tab`, `back`, `adopt_tab`, `click`, `double_click`, `context_click`, `hover`, `fill`, `select`, `focus`, `press`, `scroll`, `wait`, `drag`, `canvas_click`, `range_click`, `done`, `blocked`, and `resolve_effect`. Hover, keyboard, drag, slider and canvas operations have distinct action types. Capability names describe compatibility and workflow needs; they do not override the account mode or task confirmations.
+Supported kinds include `navigate`, `open_tab`, `back`, `adopt_tab`, `switch_tab`, `close_tab`, `click`, `double_click`, `context_click`, `hover`, `fill`, `select`, `focus`, `press`, `scroll`, `wait`, `drag`, `canvas_click`, `range_click`, `upload`, `done`, `blocked`, `handoff`, and `resolve_effect`. Inspect the current action schema for supported options. Hover, keyboard, drag, slider and canvas operations have distinct action types. Capability names describe compatibility and workflow needs; they do not override the account mode or task confirmations.
 
 <Warning>
   Use only refs returned by the current observation. BrowserPair rejects authority-expanding or stale requests rather than inferring intent.
 </Warning>
 
+For example, after the current observation shows the intended test page, a completion request might have this shape (`interactionGeneration` must come from the actual current task state):
+
+```json
+{
+  "interactionGeneration": 3,
+  "action": {
+    "kind": "done",
+    "summary": "The example page heading was read.",
+    "expectedOutcome": {"criteria": [{"kind": "text_contains", "value": "Example Domain"}]}
+  }
+}
+```
+
+Only claim completion when the requested result has been checked and the terminal state verifies it.
+
 ### Page dialogs and files
 
 Use the current action schema and outcome to handle dialogs. `acceptDialog` applies only to a matching previously dismissed confirmation/leave-page dialog; changed or unavailable dialogs are refused. Confirmation follows the fixed mode and immutable task requirements. Do not repeat an action while its effect is uncertain.
 
-Downloads and uploads are enabled by default in both modes, with separate account-level file controls. Neither mode adds a file-operation prompt by default; an explicit task confirmation or a user-selected local file may still require your action. Upload actions take `ref` and `file`: `{"source":"user"}` requires the user to choose a file, while `{"source":"content","name":"report.txt","text":"Prepared report"}` supplies bounded content (at most 256 KiB). Local file paths are not accepted. `allowDownload` is a bounded action option, not a permission-mode override.
+Downloads and uploads are enabled by default in both modes, with separate account-level file controls. Neither mode adds a file-operation prompt by default; an explicit task confirmation or a user-selected local file may still require your action. Upload actions take `ref` and `file`: `{"source":"user"}` requires the user to choose a file, while `{"source":"content","name":"report.txt","text":"Prepared report"}` supplies bounded content (at most 256 KiB). Model-prepared content can also use `base64` bytes and `mimeType` with a filename. Local file paths are not accepted. Use the current observed visible chooser trigger directly if the file field is hidden. A successful handoff does not establish that the site processed the upload. `allowDownload` is a bounded action option, not a permission-mode override.
 
 ### Ending, handing over and switching tabs
 
@@ -174,7 +192,7 @@ Downloads and uploads are enabled by default in both modes, with separate accoun
 
 ### Outcome evidence
 
-Besides `effect_state`, `executed` and `error`, an outcome can carry `dialogs` (above) and `downloads` — downloads the action started, as `{ filename, origin }` with a redacted file name and no URL path. Downloads are evidence only; they never prove the requested outcome.
+Besides `effect_state`, `executed` and `error`, an outcome can carry `dialogs` (above) and `downloads` — downloads the action started, as `{ filename, origin }` with a redacted file name and no URL path. Downloads are evidence only; they never prove the requested outcome. `expectedOutcome.criteria` supports URL equality/containment, visible text present/absent, current observed field value and checked state. For a search query, identify the actual query parameter (for example `search=Istanbul`) rather than claiming success from a bare word in a URL. An inconclusive receipt is not a failed browser action; inspect its reason before considering another step.
 
 ## When an action is rejected
 
@@ -183,6 +201,8 @@ Rejections name what is missing instead of guessing:
 | Error | Meaning |
 | --- | --- |
 | `capability_denied` | The body includes `requiredCapability` (for example `communication` for a "Send message" button or `keyboard` for Escape), `reason` (`label_risk`, `form_submit`, `key_or_modifier`, `action_kind`) and `grantedCapabilities`. Every task normally holds all capabilities. Inspect current state and managed policy; do not treat the compatibility capability list as a user-editable permission switch. |
+| `browser_scope_denied` | Choose an ID from `/v1/browsers` or the returned `allowedBrowserIds` when present. Do not guess browser IDs. |
+| `side_effect_budget_exhausted` | The task reached its side-effect limit. It must not continue by inventing another approval. |
 | `action_ref_not_found` / `stale_interaction_generation` | The ref or generation is no longer current. Read the task state again. |
 | `effect_resolution_required` | The previous action's effect is uncertain. Observe, then send `resolve_effect`. |
 | `fresh_observation_required` | `definitely_not_executed` was claimed from the uncertain action's own result. Request a fresh observation first and decide from it. |
@@ -207,6 +227,6 @@ Rejections name what is missing instead of guessing:
 
 ## Credits and safe cancellation
 
-A task credit is consumed when the browser accepts a new task. Use the same idempotency key and identical request after a lost creation response. Individual browser actions are not separately charged by BrowserPair. Check [pricing](https://browserpair.com/pricing/) and account usage before starting a new task.
+A new task uses one credit on browser acceptance; requests never accepted by the browser cost nothing. Reconnect to the same task or retry its exact creation request with the same idempotency key without a second charge. Qualifying tasks cancelled or blocked before any action are refunded; review the task's usage receipt rather than assuming every unsuccessful task is free. Browser time and individual actions are not separately charged. New Free accounts receive 50 monthly credits (eligible older accounts retain 100). Check [pricing](https://browserpair.com/pricing/) and your account usage for current limits.
 
 If a task cannot safely continue, stop it rather than replaying an uncertain action. Cancellation does not undo website changes or prove whether an uncertain action executed. Task-created tabs stay open by default; keeping tabs is useful for manual review. A user-owned tab is never closed by task cleanup. Use `POST /v1/tasks/:id/cancel` with `{"tabs":"keep"}` to retain the task pages for review.

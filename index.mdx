@@ -117,14 +117,18 @@ BrowserPair is the control layer between an AI agent and the browser profile you
     Two active external-agent keys.
   </Card>
 
-  <Card title="100 tasks / month" icon="gauge">
-    Accepted browser tasks per UTC calendar month.
+  <Card title="50 task credits / month" icon="gauge">
+    Monthly allowance for new Free accounts; eligible older accounts keep 100.
   </Card>
 </CardGroup>
 
 ## Pro and task credits
 
-Free includes 100 task credits per UTC calendar month, one connected browser and two active agent keys. Pro is €5 per month, with 2,000 credits per paid billing period, up to five browsers and ten active agent keys. Active Pro accounts can buy 1,000 additional non-expiring credits for €3. Monthly credits do not roll over. One accepted browser task uses one credit; browser time, screenshots and individual MCP/REST actions are not billed separately by BrowserPair. A user's AI provider may charge separately. An identical idempotent retry does not create or charge a second task. Check [current pricing](https://browserpair.com/pricing/) and your account's usage for exact limits and reset time.
+New Free accounts receive 50 task credits per UTC calendar month, one connected browser and two active agent keys. Accounts originally granted 100 monthly Free credits retain that allowance, including when returning from Pro. Free credits reset at 00:00 UTC on the first of each month.
+
+Pro is €5 per month with 2,000 credits per billing month, up to five connected browsers and ten active agent keys. Active Pro accounts can buy 1,000 extra credits for €3; purchased credits never expire and remain on the account if Pro is cancelled. Unused monthly allowances do not roll over. Connected OAuth apps also count toward the agent connection limit.
+
+One browser-accepted task uses one credit; reconnecting or retrying an identical idempotent request does not charge a second credit. A request never accepted by the browser costs nothing, and qualifying tasks cancelled or blocked before any action are refunded. Individual actions and AI-model calls do not use separate BrowserPair credits; the model provider's own pricing still applies. See [current pricing](https://browserpair.com/pricing/) and account usage for exact limits and reset dates.
 
 ## Support by plan
 
@@ -145,6 +149,7 @@ Free includes 100 task credits per UTC calendar month, one connected browser and
 ## Public developer resources
 
 - [Product and community hub](https://github.com/BrowserPair/browserpair): setup, use cases, questions and public feedback.
+- [Client integrations](https://github.com/BrowserPair/browserpair-integrations): connection recipes and configuration for compatible AI clients.
 - [REST and MCP examples](https://github.com/BrowserPair/examples): small integration starters and connection recipes.
 - [Workflow Skills](https://github.com/BrowserPair/skills): research, product comparison and form preparation guides. Skills never expand task authority.
 - [Browser-agent ecosystem guide](https://github.com/BrowserPair/awesome-browser-agents): independent tools, frameworks and evaluation resources, maintained by BrowserPair.

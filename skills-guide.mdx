@@ -45,7 +45,7 @@ Where the connected client supports them, the Remote MCP interface provides:
 | skill_update | Save a new version of an owned Skill. |
 | skill_delete | Retire an owned Skill. |
 
-An agent can explicitly attach an available Skill and version when starting a task. The selected instructions cannot change the account's Standard or Developer mode or bypass task confirmations.
+An agent can explicitly attach an available Skill by passing `skill_id` and the exact `skill_version` obtained from `skill_read` to `browser_run`. If the version is omitted, BrowserPair uses the account's pinned version or the latest available one. Inspect the returned task state to see the bound version. The selected instructions cannot change the account's Standard or Developer mode or bypass task confirmations.
 
 ## Good Skill content
 

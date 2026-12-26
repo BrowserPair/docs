@@ -50,4 +50,4 @@ A task may pause when it needs permission, user input, or verification. When an 
 
 ## Whole-page observations
 
-Observations index interactive refs across the full document, including offscreen controls marked with `in_viewport`. This is bounded captured evidence, not a complete DOM census: virtualized or unloaded content may be absent. `task_find` searches captured full-page text; `task_extract` reads captured lists and tables. Hidden fields and sensitive values remain subject to redaction.
+Observations index interactive refs across the full document, including offscreen controls marked with `in_viewport`. This is bounded captured evidence, not a complete DOM census: virtualized or unloaded content may be absent. `task_find` searches captured full-page text; `task_extract` reads captured lists and tables. These use the latest delivered redacted observation without new browser input. A newer-view notice means the result belongs to a newer observation generation. Use current refs and generation whenever acting. Missing or truncated content cannot prove absence. Hidden fields and sensitive values remain subject to redaction.

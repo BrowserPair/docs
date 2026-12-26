@@ -30,7 +30,7 @@ A BrowserPair task keeps the same identity and state across normal reconnects. R
 The task contract created at start remains immutable:
 
 - initial domains;
-- capabilities;
+- capability hints (the task holds all capabilities; account and browser policies decide whether actions may proceed);
 - explicit confirmation requirements; and
 - optional side-effect bound.
 
@@ -99,7 +99,7 @@ BrowserPair does not treat every open tab as available agent state.
     The requested work, tabs, current observation and action results remain associated with the existing task.
   </Step>
   <Step title="Use current evidence">
-    Discard stale action requests and element references. Read the current task state before continuing.
+    Discard stale action requests and element references. Read the current task state before continuing. Unscoped search/extraction can report `newer_view` if the server already has a newer observation; use its current generation for further steps.
   </Step>
   <Step title="The agent resumes from current state">
     REST `GET /v1/tasks/:id` or MCP `task_state` returns the latest durable interaction.
@@ -139,7 +139,9 @@ Effect state answers _did the browser action happen_; verification answers _did 
 | Outcome verified | Fresh evidence satisfies the requested outcome criteria (URL, visible text, field value, checked state). |
 | Needs review | The result could not be proven. Shown as a warning in task history; only verified tasks show a green _Completed_. |
 
-Rendered text outside the viewport can support verification when retained in the current observation. Evidence is deliberately strict: text typed into an editor that was never saved, hidden text, a redirect target in a query string, or a page that was still loading never counts as proof. A navigation that the page declined (for example "Leave this page?") is reported as a dismissed dialog, not as success; an agent may propose a new action with `acceptDialog` only after resolving any uncertain effect; mode policy and immutable task confirmations apply. Downloads an action starts are reported as evidence, never as proof of the outcome.
+Rendered text outside the viewport can support verification when retained in the current observation. Evidence is deliberately strict: if a user requested a saved change, merely finding typed text is not enough. Hidden text, an unrelated query-string redirect target, and stale page state during loading are not proof. For `text_absent`, a partial observation cannot prove absence; obtain adequate captured evidence or verify the text disappeared as part of the relevant step. For `url_contains`, name the intended query parameter if the result is in the query string. If a widget displays a different value than its underlying field, verify the displayed result too. A navigation that the page declined (for example "Leave this page?") is reported as a dismissed dialog, not as success; an agent may propose a new action with `acceptDialog` only after resolving any uncertain effect; mode policy and immutable task confirmations apply. Downloads an action starts are reported as evidence, never as proof of the outcome.
+
+When `task_done` returns `needs_review`, use its reason and failed criteria to explain what remains unproven. A limit, a loading issue or a changed field is not permission to repeat a mutation. If the task cannot prove its final outcome, say so plainly.
 
 ## Stopping an uncertain task
 
